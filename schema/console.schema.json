@@ -180,7 +180,7 @@
   "$defs": {
     "installationTreefrogui": {
       "type": "object",
-      "description": "Installation de TreeFrogUI (tzubertowski/TreeFrogUI) par R36S Studio 0.1.37 et suivantes : sauvegarde du modèle si besoin, copie du payload de la dernière release stable puis de install_first/<dossier du modèle>/. Le modèle doit être connu de l'app (sauvegarde et dossier relevés dans install.md) ; sinon, et pour les versions antérieures, aucun bouton.",
+      "description": "Installation de TreeFrogUI (tzubertowski/TreeFrogUI) par R36S Studio 0.1.38 et suivantes : sauvegarde du modèle si besoin, copie du payload de la dernière release stable puis de install_first/<dossier du modèle>/. Le modèle doit être connu de l'app (sauvegarde et dossier relevés dans install.md) ; sinon, et pour les versions antérieures, aucun bouton.",
       "required": ["source", "modele"],
       "additionalProperties": false,
       "properties": {
