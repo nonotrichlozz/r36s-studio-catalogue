@@ -178,6 +178,20 @@
     }
   },
   "$defs": {
+    "installationTreefrogui": {
+      "type": "object",
+      "description": "Installation de TreeFrogUI (tzubertowski/TreeFrogUI) par R36S Studio 0.1.37 et suivantes : sauvegarde du modèle si besoin, copie du payload de la dernière release stable puis de install_first/<dossier du modèle>/. Le modèle doit être connu de l'app (sauvegarde et dossier relevés dans install.md) ; sinon, et pour les versions antérieures, aucun bouton.",
+      "required": ["source", "modele"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "const": "treefrogui" },
+        "modele": {
+          "type": "string",
+          "pattern": "^[a-z0-9._-]{1,32}$",
+          "description": "Identifiant du modèle dans R36S Studio (consoles_diverses/treefrog.py::MODELES), ex. r36sx-v2.7."
+        }
+      }
+    },
     "telechargement": {
       "type": "object",
       "description": "Téléchargement direct par R36S Studio (bouton « Télécharger et installer », fiches vérifiées uniquement). Source « github » (par défaut) : l'app cherche d'abord dans la DERNIÈRE release GitHub de `depot` le fichier dont le nom correspond à `motif_fichier` (expression régulière), puis se replie sur `url_directe`. Source « mega » (R36S Studio 0.1.14 et suivantes, sous la clé `installation` uniquement) : `dossier` est le lien public d'un dossier MEGA officiel ; le fichier est choisi par `motif_fichier`, sa SHA-256 lue dans le hash.txt du dossier s'il existe. Seules les images flashables (.img, .img.gz, .img.xz) sont acceptées.",
@@ -236,8 +250,11 @@
           "source_url": { "type": "string", "format": "uri" },
           "telechargement": { "$ref": "#/$defs/telechargement" },
           "installation": {
-            "$ref": "#/$defs/telechargement",
-            "description": "Même contenu que telechargement, lu seulement par les versions de R36S Studio qui savent faire apres_flash (0.1.10 et suivantes) ; prioritaire sur telechargement. À utiliser dès qu'il y a des copies apres_flash : une version plus ancienne n'afficherait sinon un bouton qui laisse la console sans démarrer."
+            "oneOf": [
+              { "$ref": "#/$defs/telechargement" },
+              { "$ref": "#/$defs/installationTreefrogui" }
+            ],
+            "description": "Même contenu que telechargement, lu seulement par les versions de R36S Studio qui savent faire apres_flash (0.1.10 et suivantes) ; prioritaire sur telechargement. À utiliser dès qu'il y a des copies apres_flash : une version plus ancienne n'afficherait sinon un bouton qui laisse la console sans démarrer. Ou bien installation de TreeFrogUI par copie de fichiers (installationTreefrogui)."
           }
         }
       }

@@ -1,0 +1,63 @@
+{
+  "id": "r36sx-v27",
+  "identite": {
+    "nom": "R36SX v2.7",
+    "fabricant": "Inconnu (clone, carte mère « R36S-V2.7 (2026.01.09) »)",
+    "alias": [
+      "R36S-V2.7",
+      "R36SX 2.7"
+    ]
+  },
+  "materiel": {
+    "soc": "HiChip",
+    "architecture": "MIPS"
+  },
+  "os": {
+    "type": "proprietaire (menu d'origine cubegm)"
+  },
+  "options": {
+    "frontend": [
+      {
+        "nom": "TreeFrog UI",
+        "description": "Interface de jeux pour les consoles HiChip. R36S Studio prépare la carte : sauvegarde demandée par le projet si besoin, puis TreeFrogUI et son réglage pour la R36SX (install_first/r36sx). Mise à jour par update.zip si TreeFrogUI est déjà là.",
+        "url": "https://github.com/tzubertowski/TreeFrogUI",
+        "licence": "CC-BY-NC-SA-4.0",
+        "restriction_commerciale": true,
+        "source_url": "https://github.com/tzubertowski/TreeFrogUI/blob/main/install.md",
+        "installation": {
+          "source": "treefrogui",
+          "modele": "r36sx-v2.7"
+        }
+      }
+    ],
+    "systeme_cfw": [],
+    "firmware_origine": [
+      {
+        "nom": "Sauvegarde R36SX v2.7 (bootloader protected)",
+        "description": "Sauvegarde minimale fournie par le projet TreeFrogUI : base obligatoire avant TreeFrogUI (jamais la carte d'usine). Une archive 7z à copier sur une carte formatée en FAT32 ; R36S Studio le fait lui-même si la carte n'est pas prête.",
+        "url": "https://drive.google.com/file/d/12G3CQAWkaRMWbrY_YmGH8nstGbs1hB-O",
+        "source_url": "https://github.com/tzubertowski/TreeFrogUI/blob/main/install.md"
+      }
+    ],
+    "mises_a_jour": []
+  },
+  "incompatibles": [],
+  "liens_officiels": [],
+  "licences": [
+    "CC-BY-NC-SA-4.0"
+  ],
+  "restriction_commerciale": true,
+  "sources": [
+    {
+      "url": "https://github.com/tzubertowski/TreeFrogUI",
+      "type": "github"
+    },
+    {
+      "url": "https://github.com/tzubertowski/TreeFrogUI/blob/main/install.md",
+      "type": "github"
+    }
+  ],
+  "statut": "verifie",
+  "date_verification": "2026-12-16",
+  "signalements": 0
+}
