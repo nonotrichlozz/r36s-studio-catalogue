@@ -50,6 +50,15 @@
       "nom": "R36S",
       "alias": [],
       "statut": "non_verifie"
+    },
+    {
+      "id": "r36sx-v27",
+      "nom": "R36SX v2.7",
+      "alias": [
+        "R36S-V2.7",
+        "R36SX 2.7"
+      ],
+      "statut": "verifie"
     }
   ]
 }
